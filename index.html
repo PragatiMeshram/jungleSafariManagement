@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <title>Jungle Safari Management</title>
+</head>
+<body>
+    <h1 class="text-center">Jungle Safari Management</h1>
+       <p class="text-center"> Save animals, save nature, save our future</p>
+
+       <!---Booking Form-->
+       <div class="form-container">
+            <h4 class="text-center">Add Tourist Booking</h4>
+
+         <form id="safariForm">
+             <div class="row">
+                <div class="form-group col-md-6">
+                    <label>Tourist Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter name" required>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label>Mobile Number</label>
+                    <input type="number" class="form-control" id="mobile" placeholder="Enter mobile no." required>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label>Email</label>
+                    <input type="text" class="form-control" id="email" placeholder="Enter email" required>
+                </div>
+
+                <div class="form-group mt-3 col-md-6">
+                    <label>Safari Vehicle</label>
+                        <select id="vehicle">
+                            <option value>Select Vehicle Type</option>
+                            <option value="safari bus">Safari Bus</option>
+                            <option value="Gypsy">Safari Gypsy</option>
+                        </select>
+                </div>
+
+                  <div class="form-group col-md-6 mt-3">
+                    <label>Number of Visitors</label>
+                    <input type="number" id="visitors">
+                 </div>
+
+                 <div class="form-group col-md-6 mt-3">
+                    <label>Safari Date</label>
+                    <input type="date" id="date" required>
+                 </div>
+
+                  <div class="form-group col-md-6 mt-3">
+                    <label>Safari Time</label>
+                    <select id="time" required>
+                        <option value>Select Time</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group col-md-6 mt-3">
+                    <label>Booking Status</label>
+                    <select id="status" required>
+                        <option value>Select Status</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                  </div>
+
+                <div class="form-group col-md-6 mt-3">
+                        <label>Safari Zone</label>
+                        <select id="zone">
+                            <option value>Select Zone</option>
+                            <option value="Buffer Zone">Buffer Zone</option>
+                            <option value="Core Zone">Core Zone</option>
+                        </select>
+                </div>
+
+
+                <div class="form-group text-center">
+                   <button type="submit" class="btn btn-primary mt-3 " id="submitbtn">Add Tourist</button>
+                   <button type="button" class="btn btn-danger d-none" id="updateBtn">Update</button>
+               </div>
+             </div>
+         </form>
+       </div>  
+
+       <!--Table for Safari-->
+
+       <div class="table-container">
+        <h5>Safari Booking</h5>
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Tourist Name</th>
+                    <th>Mobile Number</th>
+                    <th>Email</th>
+                    <th>Safari Vehicle</th>
+                    <th>Number of Visitors</th>
+                    <th>Safari Date</th>
+                    <th>Safari Time</th>
+                    <th>Booking Status</th>
+                    <th>Safari Zone</th>
+                    <th>Edit</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+
+            <tbody id="safariContainer"></tbody>
+
+        </table>
+      </div>
+    </div>
+
+      
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.26.28/sweetalert2.min.js" integrity="sha512-ghLT7OX4y4cKAO23/LF8PxYgjOOw+y2OYfKXqTDUhDjtmyA5XgtNmAcx8fNAi4U6binIfc8kvzzKmRGGxLbO5g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src =" ./assets/js/app.js"></script>
+</body>
+</html>
