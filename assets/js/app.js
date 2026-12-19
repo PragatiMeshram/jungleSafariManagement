@@ -93,34 +93,6 @@ if(localStorage.getItem('safariArr')){
  }
  createTable(safariArr);
 
-   // create 
- function onAddBtn(eve){
-
-    eve.preventDefault();
-
-    let safariObj = {
-        touristId : crypto.randomUUID(),
-        name : nameControl.value,
-        mobile : mobileControl.value,
-        email : emailControl.value,
-        vehicle : vehicleControl.value,
-        visitors : visitorsControl.value,
-        date : dateControl.value,
-        time : timeControl.value,
-        status : statusControl.value,
-        zone : zoneControl.value 
-    };
-    cl(safariObj)
-
-    safariArr.push(safariObj);
-
-    localStorage.setItem('safariArr',JSON.stringify(safariArr));
-
-    createTable(safariArr);
-
-    safariForm.reset()
- }
-
 
  safariForm.addEventListener("submit",onAddBtn)
 
