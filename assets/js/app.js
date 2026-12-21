@@ -10,7 +10,7 @@ const dateControl = document.getElementById('date');
 const timeControl = document.getElementById('time');
 const statusControl = document.getElementById('status');
 const zoneControl = document.getElementById('zone');
-const submitBtn = document.getElementById('submitBtn');
+const submitBtn = document.getElementById('submitbtn');
 const updateBtn = document.getElementById('updateBtn');
 const safariContainer = document.getElementById('safariContainer');
 
@@ -94,9 +94,12 @@ if(localStorage.getItem('safariArr')){
  createTable(safariArr);
 
 
- safariForm.addEventListener("submit",onAddBtn)
+ 
 
+ // create 
+ function onAddBtn(eve){
 
+    eve.preventDefault();
 
 // Delete Functionality
 
@@ -132,9 +135,96 @@ function onRemove(ele) {
 
 }
 
+    let safariObj = {
+        touristId : crypto.randomUUID(),
+        name : nameControl.value,
+        mobile : mobileControl.value,
+        email : emailControl.value,
+        vehicle : vehicleControl.value,
+        visitors : visitorsControl.value,
+        date : dateControl.value,
+        time : timeControl.value,
+        status : statusControl.value,
+        zone : zoneControl.value 
+    };
+    cl(safariObj)
 
+    safariArr.push(safariObj);
 
+    localStorage.setItem('safariArr',JSON.stringify(safariArr));
 
+    createTable(safariArr);
 
+    safariForm.reset()
+ }
+ //edit 
+ let editId;
 
+function onEdit(element) {
 
+    editId = element.getAttribute('data-id');
+
+    let getObj = safariArr.find(tourist => {
+        return tourist.touristId == editId;
+    });
+
+    if (!getObj) return;
+
+    nameControl.value = getObj.name;
+    mobileControl.value = getObj.mobile;
+    emailControl.value = getObj.email;
+    vehicleControl.value = getObj.vehicle;
+    visitorsControl.value = getObj.visitors;
+    dateControl.value = getObj.date;
+    timeControl.value = getObj.time;
+    statusControl.value = getObj.status;
+    zoneControl.value = getObj.zone;
+
+    submitBtn.classList.add("d-none");
+    updateBtn.classList.remove("d-none");
+}
+
+function onUpdate() {
+
+    let getIndex = safariArr.findIndex(tourist => {
+        return tourist.touristId == editId;
+    });
+
+    if (getIndex === -1) return;
+
+    let updateObj = {
+
+        touristId: editId,
+        name: nameControl.value.trim(),
+        mobile: mobileControl.value.trim(),
+        email: emailControl.value.trim(),
+        vehicle: vehicleControl.value,
+        visitors: visitorsControl.value,
+        date: dateControl.value,
+        time: timeControl.value,
+        status: statusControl.value,
+        zone: zoneControl.value
+
+    };
+
+    safariArr[getIndex] = updateObj;
+
+    localStorage.setItem("safariArr", JSON.stringify(safariArr));
+
+    createTable(safariArr);
+
+    safariForm.reset();
+
+    submitBtn.classList.remove("d-none");
+    updateBtn.classList.add("d-none");
+
+    editId = null;
+
+    Swal.fire({
+        title: "Booking updated successfully!",
+        icon: "success",
+        timer: 2000
+    });
+}
+
+updateBtn.addEventListener("click", onUpdate);
