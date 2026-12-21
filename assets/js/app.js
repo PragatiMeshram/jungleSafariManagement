@@ -101,6 +101,40 @@ if(localStorage.getItem('safariArr')){
 
     eve.preventDefault();
 
+// Delete Functionality
+
+function onRemove(ele) {
+
+    let getconfirm = confirm("Are you sure you want to delete this tourist?");
+
+    if (getconfirm) {
+
+        let REMOVE_ID = ele.dataset.id;
+
+        let removeIndex = safariArr.findIndex(tourist => {
+            return tourist.touristId == REMOVE_ID;
+        });
+
+        if (removeIndex !== -1) {
+
+            safariArr.splice(removeIndex, 1);
+
+        }
+
+        localStorage.setItem("safariArr", JSON.stringify(safariArr));
+
+        createTable(safariArr);
+
+        Swal.fire({
+            title: "Tourist deleted successfully!",
+            icon: "success",
+            timer: 3000
+        });
+
+    }
+
+}
+
     let safariObj = {
         touristId : crypto.randomUUID(),
         name : nameControl.value,
