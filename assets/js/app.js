@@ -20,11 +20,11 @@ let safariArr = [
         name : 'Neha Bora',
         mobile : '1234567890',
         email : 'nb@gmail.com',
-        vehicle : 'Safari Bus',
+        vehicle : 'Safari Gypsy',
         visitors : '4',
         date : '2027-04-22',
         time : 'Morning',
-        status : 'completed',
+        status: 'Confirmed',
         zone : 'Buffer Zone'
     },
     {
@@ -32,11 +32,11 @@ let safariArr = [
         name : 'Willium',
         mobile : '9876543210',
         email : 'wm@gmail.com',
-        vehicle : 'Safari Gypsy ',
+        vehicle : 'Safari Gypsy',
         visitors : '5',
         date : '2027-02-02',
         time : 'Afternoon',
-        status : 'Pending',
+        status:'Pending',
         zone : 'Core Zone'
     },
     {
@@ -44,11 +44,11 @@ let safariArr = [
         name : 'Soufiya',
         mobile : '2345678902',
         email : 'soufi@gmail.com',
-        vehicle : 'Safari Gypsy ',
+        vehicle : 'Safari Bus',
         visitors : '3',
         date : '2028-05-15',
         time : 'Morning',
-        status : 'completed',
+        status:'Confirmed',
         zone : 'Buffer Zone'
     }
 ];
@@ -61,7 +61,7 @@ if(localStorage.getItem('safariArr')){
     localStorage.setItem('safariArr',JSON.stringify(safariArr));
 }
 
-// read function
+// Read function
  function createTable(Arr){
     let result = '';
     Arr.forEach((tourist,i)=>{
@@ -94,12 +94,6 @@ if(localStorage.getItem('safariArr')){
  createTable(safariArr);
 
 
- 
-
- // create 
- function onAddBtn(eve){
-
-    eve.preventDefault();
 
 // Delete Functionality
 
@@ -108,7 +102,6 @@ function onRemove(ele) {
     let getconfirm = confirm("Are you sure you want to delete this tourist?");
 
     if (getconfirm) {
-
         let REMOVE_ID = ele.dataset.id;
 
         let removeIndex = safariArr.findIndex(tourist => {
@@ -116,24 +109,26 @@ function onRemove(ele) {
         });
 
         if (removeIndex !== -1) {
-
             safariArr.splice(removeIndex, 1);
-
         }
 
         localStorage.setItem("safariArr", JSON.stringify(safariArr));
 
         createTable(safariArr);
+        safariForm.reset(); 
 
         Swal.fire({
-            title: "Tourist deleted successfully!",
-            icon: "success",
-            timer: 3000
+            title: `The booking deleted successfully!!!`,
+            text: "success",
+            timer: "3000"
         });
 
     }
-
 }
+
+    // Create function 
+ function onAddBtn(eve){
+    eve.preventDefault();
 
     let safariObj = {
         touristId : crypto.randomUUID(),
@@ -147,7 +142,8 @@ function onRemove(ele) {
         status : statusControl.value,
         zone : zoneControl.value 
     };
-    cl(safariObj)
+
+    cl(safariObj);
 
     safariArr.push(safariObj);
 
@@ -156,8 +152,17 @@ function onRemove(ele) {
     createTable(safariArr);
 
     safariForm.reset()
+
+     Swal.fire({
+            title: `The booking added successfully!!!`,
+            text: "success",
+            timer: "3000"
+        });
  }
- //edit 
+
+
+ //Edit function
+
  let editId;
 
 function onEdit(element) {
@@ -183,6 +188,9 @@ function onEdit(element) {
     submitBtn.classList.add("d-none");
     updateBtn.classList.remove("d-none");
 }
+
+
+// Update function
 
 function onUpdate() {
 
@@ -227,4 +235,6 @@ function onUpdate() {
     });
 }
 
+
+safariForm.addEventListener("submit",onAddBtn);
 updateBtn.addEventListener("click", onUpdate);
